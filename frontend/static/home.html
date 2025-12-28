@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSE Diary - Home Feed">
+  <title>Home | CSE Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="home.html" class="logo">
+        <div class="logo-icon"><span>CD</span></div>
+        <span class="logo-text">CSE <span class="highlight">Diary</span></span>
+      </a>
+      
+      <div class="search-bar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search CSE Diary...">
+      </div>
+      
+      <div class="nav-actions">
+        <button class="icon-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="badge badge-red">3</span>
+        </button>
+        <a href="chat.html" class="icon-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="badge badge-green">2</span>
+        </a>
+        <a href="profile.html" class="profile-btn">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=atik" alt="Profile">
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Left Sidebar -->
+  <aside class="left-sidebar scrollbar-thin">
+    <div class="user-card">
+      <div class="user-card-avatar">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=atik" alt="MD Atikuzzaman">
+      </div>
+      <div class="user-card-info">
+        <h3>MD Atikuzzaman</h3>
+        <p>2405096 • Online</p>
+      </div>
+    </div>
+    
+    <nav>
+      <a href="home.html" class="nav-link active">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <a href="chat.html" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        CSEChat
+      </a>
+      <a href="communities.html" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Communities
+      </a>
+      <a href="profile.html" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profile
+      </a>
+    </nav>
+    
+    <p class="sidebar-title">Quick Links</p>
+    <nav>
+      <a href="#" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Resources
+      </a>
+      <a href="#" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Code Playground
+      </a>
+    </nav>
+    
+    <div style="margin-top: auto; padding-top: 1rem;">
+      <a href="index.html" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Right Sidebar -->
+  <aside class="right-sidebar scrollbar-thin">
+    <p class="sidebar-title">Friends</p>
+    <div class="friends-list">
+      <div class="friend-item">
+        <div class="friend-avatar">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=fatima" alt="Fatima Rahman">
+          <span class="online-indicator"></span>
+        </div>
+        <div class="friend-info">
+          <h4>Fatima Rahman</h4>
+          <p>2405023</p>
+        </div>
+      </div>
+      <div class="friend-item">
+        <div class="friend-avatar">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ahmed" alt="Ahmed Hassan">
+        </div>
+        <div class="friend-info">
+          <h4>Ahmed Hassan</h4>
+          <p>2305045</p>
+        </div>
+      </div>
+      <div class="friend-item">
+        <div class="friend-avatar">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=nadia" alt="Nadia Islam">
+          <span class="online-indicator"></span>
+        </div>
+        <div class="friend-info">
+          <h4>Nadia Islam</h4>
+          <p>2205078</p>
+        </div>
+      </div>
+      <div class="friend-item">
+        <div class="friend-avatar">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=sara" alt="Sara Ahmed">
+          <span class="online-indicator"></span>
+        </div>
+        <div class="friend-info">
+          <h4>Sara Ahmed</h4>
+          <p>2405089</p>
+        </div>
+      </div>
+      <div class="friend-item">
+        <div class="friend-avatar">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=imran" alt="Imran Khan">
+          <span class="online-indicator"></span>
+        </div>
+        <div class="friend-info">
+          <h4>Imran Khan</h4>
+          <p>2305012</p>
+        </div>
+      </div>
+    </div>
+    
+    <p class="sidebar-title" style="margin-top: 1.5rem;">Communities</p>
+    <nav>
+      <a href="community.html?id=cse2024" class="nav-link">CSE 2024</a>
+      <a href="community.html?id=cse2023" class="nav-link">CSE 2023</a>
+      <a href="community.html?id=cse2022" class="nav-link">CSE 2022</a>
+      <a href="community.html?id=cse2021" class="nav-link">CSE 2021</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content pt-14 pb-20">
+    <div style="max-width: 600px; margin: 0 auto; padding: 1.5rem 1rem;">
+      
+      <!-- Stories / Quick Actions -->
+      <div class="stories-container scrollbar-thin">
+        <div class="story-card create">
+          <div class="story-add-icon">+</div>
+          <span>Create Story</span>
+        </div>
+        <div class="story-card"><span>Events</span></div>
+        <div class="story-card"><span>Notices</span></div>
+        <div class="story-card"><span>Resources</span></div>
+      </div>
+      
+      <!-- Create Post -->
+      <div class="create-post">
+        <div class="create-post-header">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=atik" alt="Your avatar">
+          <div class="create-post-input">
+            <span>What's on your mind, Atikuzzaman?</span>
+          </div>
+        </div>
+        <div class="create-post-actions">
+          <button class="create-post-action photo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            Photo
+          </button>
+          <button class="create-post-action video">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+            Video
+          </button>
+          <button class="create-post-action feeling">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>
+            Feeling
+          </button>
+        </div>
+      </div>
+
+      <!-- Post 1 -->
+      <article class="post-card animate-fade-in">
+        <div class="post-header">
+          <div class="post-author">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=fatima" alt="Fatima Rahman">
+            <div class="post-author-info">
+              <h4>Fatima Rahman</h4>
+              <p>2405023 • 2 hours ago</p>
+            </div>
+          </div>
+          <button class="post-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+          </button>
+        </div>
+        <div class="post-content">
+          <p>Just finished the Data Structures assignment! 🎉 Who else is struggling with the binary tree implementation? Let's discuss in the comments!</p>
+        </div>
+        <div class="post-reactions-summary">
+          <div class="reaction-icons">
+            <span class="like-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg></span>
+            <span class="love-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+            <span class="support-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          </div>
+          <span id="reaction-count-1" class="reaction-count">44</span>
+          <span class="comment-count comment-toggle" data-post="1">2 comments</span>
+        </div>
+        <div class="post-actions">
+          <button class="reaction-btn" data-post="1" data-reaction="like">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+            Like
+          </button>
+          <button class="reaction-btn" data-post="1" data-reaction="love">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            Love
+          </button>
+          <button class="reaction-btn" data-post="1" data-reaction="support">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Support
+          </button>
+          <button class="reaction-btn comment-toggle" data-post="1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            Comment
+          </button>
+        </div>
+        <!-- Comments Section (hidden by default) -->
+        <div id="comments-1" class="comments-section hidden">
+          <div class="comment">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ahmed" alt="Ahmed Hassan">
+            <div class="comment-bubble">
+              <div class="comment-content">
+                <h5>Ahmed Hassan</h5>
+                <p>Same here! The AVL rotation was tricky 😅</p>
+              </div>
+              <span class="comment-time">1 hour ago</span>
+            </div>
+          </div>
+          <div class="comment">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=atik" alt="MD Atikuzzaman">
+            <div class="comment-bubble">
+              <div class="comment-content">
+                <h5>MD Atikuzzaman</h5>
+                <p>I can help you with that! DM me if you need assistance.</p>
+              </div>
+              <span class="comment-time">45 mins ago</span>
+            </div>
+          </div>
+          <div class="add-comment">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=atik" alt="Your avatar">
+            <div class="comment-input-wrapper">
+              <input type="text" placeholder="Write a comment...">
+              <button>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="post-card animate-fade-in delay-100">
+        <div class="post-header">
+          <div class="post-author">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=nadia" alt="Nadia Islam">
+            <div class="post-author-info">
+              <h4>Nadia Islam</h4>
+              <p>2205078 • 5 hours ago</p>
+            </div>
+          </div>
+          <button class="post-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+          </button>
+        </div>
+        <div class="post-content">
+          <p>Excited to announce that our CSE project 'Smart Campus' won the Best Innovation Award at the Inter-University Tech Fest! 🏆 Thanks to my amazing team!</p>
+        </div>
+        <div class="post-reactions-summary">
+          <div class="reaction-icons">
+            <span class="like-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg></span>
+            <span class="love-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+            <span class="support-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          </div>
+          <span class="reaction-count">268</span>
+          <span class="comment-count">2 comments</span>
+        </div>
+        <div class="post-actions">
+          <button class="reaction-btn" data-post="2" data-reaction="like">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+            Like
+          </button>
+          <button class="reaction-btn active love" data-post="2" data-reaction="love">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            Love
+          </button>
+          <button class="reaction-btn" data-post="2" data-reaction="support">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Support
+          </button>
+          <button class="reaction-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            Comment
+          </button>
+        </div>
+      </article>
+
+      <!-- End of Feed -->
+      <div style="text-align: center; padding: 2rem;">
+        <p class="text-muted">You're all caught up! 🎉</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav">
+    <a href="home.html" class="mobile-nav-item active">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </a>
+    <a href="chat.html" class="mobile-nav-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Chat
+    </a>
+    <a href="communities.html" class="mobile-nav-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Groups
+    </a>
+    <a href="profile.html" class="mobile-nav-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Profile
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

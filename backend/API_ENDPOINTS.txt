@@ -1,0 +1,517 @@
+================================================================================
+                        CSE DIARY - API ENDPOINTS
+================================================================================
+
+Base URL: http://localhost:5000
+All endpoints require JWT token in Authorization header (except auth endpoints)
+Header: Authorization: Bearer <accessToken>
+
+All responses follow this structure:
+{
+  "success": true | false,
+  "message": "Human readable message",
+  "data": { ... }
+}
+
+================================================================================
+                          AUTHENTICATION ENDPOINTS
+================================================================================
+
+POST /api/auth/register
+Purpose: Register new user (creates pending account)
+Auth: No
+Body: {
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "SecurePass123!",
+  "studentId": "1905001",
+  "role": "student",
+  "idCardImage": "path/to/image"
+}
+Response: { success, message, data: { user } }
+
+--------------------------------------------------------------------------------
+
+POST /api/auth/login
+Purpose: Login user and return JWT tokens
+Auth: No
+Body: {
+  "email": "john@example.com" OR "studentId": "1905001",
+  "password": "SecurePass123!"
+}
+Response: { success, message, data: { user, accessToken, refreshToken } }
+
+--------------------------------------------------------------------------------
+
+POST /api/auth/refresh
+Purpose: Refresh access token using refresh token
+Auth: No
+Body: { "refreshToken": "eyJhbGc..." }
+Response: { success, message, data: { accessToken, refreshToken } }
+
+--------------------------------------------------------------------------------
+
+POST /api/auth/logout
+Purpose: Logout user (invalidate refresh token)
+Auth: Yes
+Body: None
+Response: { success, message, data: {} }
+
+--------------------------------------------------------------------------------
+
+GET /api/auth/me
+Purpose: Get current logged-in user
+Auth: Yes
+Body: None
+Response: { success, message, data: { user } }
+
+================================================================================
+                              POST ENDPOINTS
+================================================================================
+
+POST /api/posts
+Purpose: Create new post
+Auth: Yes (approved users only)
+Body: {
+  "content": "Post content",
+  "visibility": "public" | "friends" | "batch",
+  "targetBatch": "2019" (optional, for batch visibility)
+}
+Response: { success, message, data: { post } }
+
+--------------------------------------------------------------------------------
+
+GET /api/posts/feed
+Purpose: Get user's feed (public, batch, friends posts)
+Auth: Yes (approved users only)
+Query: ?page=1&limit=10
+Response: { success, message, data: { posts, pagination } }
+
+--------------------------------------------------------------------------------
+
+GET /api/posts/:postId
+Purpose: Get single post by ID
+Auth: Yes (approved users only)
+Response: { success, message, data: { post } }
+
+--------------------------------------------------------------------------------
+
+PUT /api/posts/:postId
+Purpose: Update own post
+Auth: Yes (post author only)
+Body: { "content": "Updated content", "visibility": "friends" }
+Response: { success, message, data: { post } }
+
+--------------------------------------------------------------------------------
+
+DELETE /api/posts/:postId
+Purpose: Delete own post (soft delete)
+Auth: Yes (post author only)
+Response: { success, message, data: {} }
+
+--------------------------------------------------------------------------------
+
+POST /api/posts/:postId/like
+Purpose: Toggle like on post (like/unlike)
+Auth: Yes (approved users only)
+Response: { success, message, data: { action, likesCount } }
+
+--------------------------------------------------------------------------------
+
+GET /api/posts/:postId/likes
+Purpose: Get users who liked a post
+Auth: Yes (approved users only)
+Response: { success, message, data: { reactions, count } }
+
+--------------------------------------------------------------------------------
+
+POST /api/posts/:postId/comments
+Purpose: Add comment to post
+Auth: Yes (approved users only)
+Body: { "content": "This is a great post!" }
+Response: { success, message, data: { comment } }
+
+--------------------------------------------------------------------------------
+
+GET /api/posts/:postId/comments
+Purpose: Get comments for a post
+Auth: Yes (approved users only)
+Query: ?page=1&limit=20
+Response: { success, message, data: { comments, pagination } }
+
+--------------------------------------------------------------------------------
+
+DELETE /api/posts/:postId/comments/:commentId
+Purpose: Delete own comment
+Auth: Yes (comment author only)
+Response: { success, message, data: {} }
+
+--------------------------------------------------------------------------------
+
+GET /api/posts/batch/:batch
+Purpose: Get posts for specific batch
+Auth: Yes (approved users only)
+Query: ?page=1&limit=10
+Response: { success, message, data: { posts } }
+
+================================================================================
+                            FRIEND ENDPOINTS
+================================================================================
+
+POST /api/friends/request/:receiverId
+Purpose: Send friend request
+Auth: Yes (approved users only)
+Body: { "message": "Hi! Let's connect." } (optional)
+Response: { success, message, data: { friendRequest } }
+
+--------------------------------------------------------------------------------
+
+PUT /api/friends/accept/:requestId
+Purpose: Accept friend request
+Auth: Yes (request receiver only)
+Response: { success, message, data: { friendRequest } }
+
+--------------------------------------------------------------------------------
+
+PUT /api/friends/reject/:requestId
+Purpose: Reject friend request
+Auth: Yes (request receiver only)
+Response: { success, message, data: {} }
+
+--------------------------------------------------------------------------------
+
+GET /api/friends/requests/received
+Purpose: Get received pending friend requests
+Auth: Yes (approved users only)
+Response: { success, message, data: { requests, count } }
+
+--------------------------------------------------------------------------------
+
+GET /api/friends/requests/sent
+Purpose: Get sent pending friend requests
+Auth: Yes (approved users only)
+Response: { success, message, data: { requests, count } }
+
+--------------------------------------------------------------------------------
+
+GET /api/friends
+Purpose: Get user's friends list
+Auth: Yes (approved users only)
+Response: { success, message, data: { friends, count } }
+
+--------------------------------------------------------------------------------
+
+DELETE /api/friends/:friendId
+Purpose: Unfriend a user
+Auth: Yes (approved users only)
+Response: { success, message, data: {} }
+
+================================================================================
+                              CHAT ENDPOINTS
+================================================================================
+
+GET /api/chat
+Purpose: Get all chats for logged-in user
+Auth: Yes (approved users only)
+Response: { success, message, data: { chats, count } }
+
+--------------------------------------------------------------------------------
+
+GET /api/chat/unread-count
+Purpose: Get total unread message count
+Auth: Yes (approved users only)
+Response: { success, message, data: { unreadCount } }
+
+--------------------------------------------------------------------------------
+
+POST /api/chat/:userId
+Purpose: Create or get existing chat with a user
+Auth: Yes (approved users only, friends only)
+Response: { success, message, data: { chat } }
+
+--------------------------------------------------------------------------------
+
+GET /api/chat/:chatId/messages
+Purpose: Get messages for a chat (automatically marks as read)
+Auth: Yes (chat participant only)
+Query: ?page=1&limit=50
+Response: { success, message, data: { messages, pagination } }
+
+--------------------------------------------------------------------------------
+
+POST /api/chat/:chatId/messages
+Purpose: Send message in chat
+Auth: Yes (chat participant only)
+Body: { "content": "Hello, how are you?" }
+Response: { success, message, data: { message } }
+
+--------------------------------------------------------------------------------
+
+PUT /api/chat/messages/:messageId/read
+Purpose: Mark message as read
+Auth: Yes (chat participant only)
+Response: { success, message, data: {} }
+
+================================================================================
+                          NOTIFICATION ENDPOINTS
+================================================================================
+
+GET /api/notifications
+Purpose: Get all notifications for logged-in user
+Auth: Yes (approved users only)
+Query: ?page=1&limit=20
+Response: { success, message, data: { notifications, unreadCount, pagination } }
+
+--------------------------------------------------------------------------------
+
+GET /api/notifications/unread
+Purpose: Get only unread notifications
+Auth: Yes (approved users only)
+Response: { success, message, data: { notifications, count } }
+
+--------------------------------------------------------------------------------
+
+GET /api/notifications/unread-count
+Purpose: Get count of unread notifications
+Auth: Yes (approved users only)
+Response: { success, message, data: { unreadCount } }
+
+--------------------------------------------------------------------------------
+
+PUT /api/notifications/:notificationId/read
+Purpose: Mark a single notification as read
+Auth: Yes (notification recipient only)
+Response: { success, message, data: {} }
+
+--------------------------------------------------------------------------------
+
+PUT /api/notifications/mark-all-read
+Purpose: Mark all notifications as read
+Auth: Yes (approved users only)
+Response: { success, message, data: {} }
+
+================================================================================
+                        ALUMNI SESSION ENDPOINTS
+================================================================================
+
+POST /api/sessions
+Purpose: Create alumni session (alumni only)
+Auth: Yes (alumni role only)
+Body: {
+  "title": "Web Development Workshop",
+  "description": "Learn React and Node.js",
+  "topic": "Web Development",
+  "sessionDate": "2025-12-28",
+  "startTime": "10:00",
+  "endTime": "12:00",
+  "duration": 120,
+  "maxParticipants": 50,
+  "mode": "online",
+  "meetingLink": "https://zoom.us/j/123456",
+  "targetAudience": "all",
+  "prerequisites": "Basic JavaScript knowledge",
+  "tags": ["web", "react", "nodejs"]
+}
+Response: { success, message, data: { session } }
+
+--------------------------------------------------------------------------------
+
+GET /api/sessions
+Purpose: Get all upcoming sessions
+Auth: Yes (approved users only)
+Query: ?page=1&limit=10
+Response: { success, message, data: { sessions, pagination } }
+
+--------------------------------------------------------------------------------
+
+GET /api/sessions/:sessionId
+Purpose: Get session details
+Auth: Yes (approved users only)
+Response: { success, message, data: { session, isRegistered } }
+
+--------------------------------------------------------------------------------
+
+PUT /api/sessions/:sessionId
+Purpose: Update session (host only)
+Auth: Yes (session host only)
+Body: { "title": "Updated Title", "maxParticipants": 100 }
+Response: { success, message, data: { session } }
+
+--------------------------------------------------------------------------------
+
+DELETE /api/sessions/:sessionId
+Purpose: Cancel session (host only)
+Auth: Yes (session host only)
+Body: { "reason": "Unexpected conflict" } (optional)
+Response: { success, message, data: {} }
+
+--------------------------------------------------------------------------------
+
+POST /api/sessions/:sessionId/register
+Purpose: Register for session
+Auth: Yes (approved users only)
+Response: { success, message, data: { registration } }
+
+--------------------------------------------------------------------------------
+
+DELETE /api/sessions/:sessionId/register
+Purpose: Cancel session registration
+Auth: Yes (registered user only)
+Body: { "reason": "Cannot attend" } (optional)
+Response: { success, message, data: {} }
+
+--------------------------------------------------------------------------------
+
+GET /api/sessions/:sessionId/registrations
+Purpose: Get registrations for session (host only)
+Auth: Yes (session host only)
+Response: { success, message, data: { registrations, count } }
+
+--------------------------------------------------------------------------------
+
+GET /api/sessions/my/registered
+Purpose: Get user's registered sessions
+Auth: Yes (approved users only)
+Response: { success, message, data: { registrations, count } }
+
+--------------------------------------------------------------------------------
+
+GET /api/sessions/my/hosted
+Purpose: Get sessions hosted by user (alumni only)
+Auth: Yes (alumni role only)
+Response: { success, message, data: { sessions, count } }
+
+================================================================================
+                          USER/PROFILE ENDPOINTS
+================================================================================
+
+GET /api/users/profile/:userId
+Purpose: Get user profile by ID
+Auth: Yes (approved users only)
+Response: { success, message, data: { user, areFriends, mutualFriendsCount } }
+
+--------------------------------------------------------------------------------
+
+PUT /api/users/profile
+Purpose: Update own profile
+Auth: Yes (approved users only)
+Body: {
+  "name": "John Updated",
+  "bio": "Updated bio",
+  "phoneNumber": "+8801234567890",
+  "linkedinUrl": "https://linkedin.com/in/johndoe",
+  "currentCompany": "Microsoft",
+  "jobTitle": "Senior Developer",
+  "interests": {},
+  "location": "Dhaka"
+}
+Response: { success, message, data: { user } }
+
+--------------------------------------------------------------------------------
+
+GET /api/users/search
+Purpose: Search users
+Auth: Yes (approved users only)
+Query: ?q=john&batch=2019&role=student&interests=web&page=1&limit=20
+Response: { success, message, data: { users, pagination } }
+
+--------------------------------------------------------------------------------
+
+GET /api/users/batch/:batch
+Purpose: Get users by batch
+Auth: Yes (approved users only)
+Query: ?page=1&limit=20
+Response: { success, message, data: { users, batch, pagination } }
+
+--------------------------------------------------------------------------------
+
+GET /api/users/:userId/posts
+Purpose: Get posts by specific user
+Auth: Yes (approved users only)
+Query: ?page=1&limit=10
+Response: { success, message, data: { posts, pagination } }
+
+================================================================================
+                            ADMIN ENDPOINTS
+================================================================================
+
+GET /api/admin/pending-users
+Purpose: Get all pending user registrations
+Auth: Yes (admin only)
+Response: { success, message, data: { users, count } }
+
+--------------------------------------------------------------------------------
+
+PUT /api/admin/approve-user/:userId
+Purpose: Approve pending user
+Auth: Yes (admin only)
+Response: { success, message, data: { user } }
+
+--------------------------------------------------------------------------------
+
+PUT /api/admin/reject-user/:userId
+Purpose: Reject pending user
+Auth: Yes (admin only)
+Body: { "reason": "Invalid student ID card" }
+Response: { success, message, data: { user } }
+
+--------------------------------------------------------------------------------
+
+PUT /api/admin/block-user/:userId
+Purpose: Block/unblock user (toggle)
+Auth: Yes (admin only)
+Response: { success, message, data: { user } }
+
+--------------------------------------------------------------------------------
+
+GET /api/admin/users
+Purpose: Get all users with filters
+Auth: Yes (admin only)
+Query: ?status=approved&role=student&batch=2019&page=1&limit=20
+Response: { success, message, data: { users, pagination } }
+
+--------------------------------------------------------------------------------
+
+DELETE /api/admin/delete-post/:postId
+Purpose: Delete any post (admin moderation)
+Auth: Yes (admin only)
+Response: { success, message, data: {} }
+
+================================================================================
+                           QUICK REFERENCE
+================================================================================
+
+AUTHENTICATION FLOW:
+1. POST /api/auth/register - Register account
+2. Wait for admin approval
+3. POST /api/auth/login - Login with email/studentId + password
+4. Store accessToken and refreshToken
+5. Add token to headers: Authorization: Bearer <accessToken>
+6. GET /api/auth/me - Get current user info
+7. POST /api/auth/refresh - Refresh token when expired
+8. POST /api/auth/logout - Logout
+
+FRONTEND DATA ACCESS:
+- Success: response.data.success === true
+- Data: response.data.data (ALL actual data here)
+- Message: response.data.message (for user display)
+- Error: response.data.message (error description)
+
+COMMON PATTERNS:
+- Lists: response.data.data.posts, response.data.data.users, etc.
+- Single items: response.data.data.post, response.data.data.user, etc.
+- Counts: response.data.data.count
+- Pagination: response.data.data.pagination
+
+HTTP STATUS CODES:
+- 200: Success
+- 201: Created
+- 400: Bad Request (validation error)
+- 401: Unauthorized (not logged in)
+- 403: Forbidden (no permission)
+- 404: Not Found
+- 500: Server Error
+
+================================================================================
+                              END OF DOCUMENT
+================================================================================

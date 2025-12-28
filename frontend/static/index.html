@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSE Diary - A social networking platform for CSE students">
+  <title>CSE Diary - Login</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- 
+    ============================================================
+    LOGIN PAGE
+    ============================================================
+    This is the entry point for CSE Diary.
+    Users enter their Student ID and Gmail to login.
+    Note: This is a demo - no actual validation is performed.
+    ============================================================
+  -->
+  
+  <div class="login-page">
+    <!-- Left Panel: Branding (visible on desktop only) -->
+    <div class="login-branding">
+      <!-- Decorative background circles -->
+      <div class="decorative-circle"></div>
+      <div class="decorative-circle"></div>
+      
+      <div class="login-branding-content">
+        <!-- Logo -->
+        <div class="logo">
+          <div class="logo-icon">
+            <span>CD</span>
+          </div>
+          <span class="logo-text">CSE Diary</span>
+        </div>
+        
+        <h2>Connect with your CSE community</h2>
+        <p>A social platform exclusively for CSE students to share, learn, and grow together.</p>
+        
+        <!-- Feature highlights -->
+        <div class="login-features">
+          <div class="login-feature">
+            <div class="login-feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="login-feature-text">
+              <h3>Batch Communities</h3>
+              <p>Connect with your batchmates</p>
+            </div>
+          </div>
+          
+          <div class="login-feature">
+            <div class="login-feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="login-feature-text">
+              <h3>CSEChat</h3>
+              <p>Real-time messaging with classmates</p>
+            </div>
+          </div>
+          
+          <div class="login-feature">
+            <div class="login-feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div class="login-feature-text">
+              <h3>Resource Sharing</h3>
+              <p>Share notes, code, and more</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Right Panel: Login Form -->
+    <div class="login-form-panel">
+      <div class="login-form-container">
+        <!-- Mobile Logo (hidden on desktop) -->
+        <div class="login-mobile-logo">
+          <div class="logo-icon">
+            <span>CD</span>
+          </div>
+          <span class="logo-text">CSE <span class="text-primary">Diary</span></span>
+        </div>
+        
+        <!-- Login Card -->
+        <div class="login-form-card">
+          <div class="login-form-header">
+            <h2>Welcome Back!</h2>
+            <p>Sign in to your CSE Diary account</p>
+          </div>
+          
+          <!-- Login Form -->
+          <form id="login-form">
+            <!-- Student ID Field -->
+            <div class="form-group">
+              <label class="form-label" for="student-id">Student ID</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <input 
+                  type="text" 
+                  id="student-id" 
+                  class="form-input" 
+                  placeholder="e.g., 2405096_MD Atikuzzaman"
+                >
+              </div>
+            </div>
+            
+            <!-- Email Field -->
+            <div class="form-group">
+              <label class="form-label" for="email">Gmail Address</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <input 
+                  type="email" 
+                  id="email" 
+                  class="form-input" 
+                  placeholder="yourname@gmail.com"
+                >
+              </div>
+            </div>
+            
+            <!-- Login Button -->
+            <button type="submit" class="btn btn-primary btn-full">
+              Login
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </form>
+          
+          <!-- Demo Mode Divider -->
+          <div class="login-divider">
+            <span>Demo Mode</span>
+          </div>
+          
+          <p class="login-demo-text">
+            This is a prototype. Click login to explore!
+          </p>
+        </div>
+        
+        <!-- Footer -->
+        <p class="login-footer">
+          CSE Diary © 2024 • Built for CSE Students
+        </p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Main JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+</html>
